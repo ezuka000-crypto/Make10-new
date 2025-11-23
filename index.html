@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Make 10 - 脳トレゲーム</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Google Fonts for a kid-friendly look -->
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Make 10</h1>
+            <button id="btn-update" class="icon-btn" aria-label="新しい問題">↻</button>
+        </header>
+
+        <main>
+            <div class="target-display">
+                目標: <span id="target-value">10</span>
+            </div>
+
+            <div id="game-area" class="game-area">
+                <!-- Dynamic Content will be injected here -->
+            </div>
+
+            <div class="feedback-area">
+                <p id="feedback-message"></p>
+            </div>
+        </main>
+
+        <footer>
+            <button id="btn-answer" class="primary-btn">回答する</button>
+        </footer>
+    </div>
+
+    <!-- Dialog for "Show Answer" -->
+    <div id="dialog-overlay" class="hidden">
+        <div class="dialog">
+            <h2>残念！</h2>
+            <p>3回間違えました。<br>正解を見ますか？</p>
+            <div class="dialog-buttons">
+                <button id="btn-show-answer" class="secondary-btn">はい</button>
+                <button id="btn-retry" class="primary-btn">いいえ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Overlay -->
+    <div id="success-overlay" class="hidden">
+        <div class="success-content">
+            <h2>正解！すごい！</h2>
+            <div class="confetti-container"></div>
+            <button id="btn-next" class="primary-btn">次の問題へ</button>
+        </div>
+    </div>
+
+    <script src="js/logic.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,258 @@
+:root {
+    --primary-color: #FF9F1C;
+    --secondary-color: #2EC4B6;
+    --accent-color: #E71D36;
+    --bg-color: #FDFFFC;
+    --text-color: #011627;
+    --font-family: 'M PLUS Rounded 1c', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    touch-action: manipulation;
+    /* Prevent double-tap zoom */
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-family);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 600px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    position: relative;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+h1 {
+    margin: 0;
+    font-size: 2rem;
+    color: var(--primary-color);
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+    color: var(--secondary-color);
+}
+
+.target-display {
+    text-align: center;
+    font-size: 1.5rem;
+    margin-bottom: 30px;
+    font-weight: 800;
+}
+
+#target-value {
+    font-size: 2.5rem;
+    color: var(--accent-color);
+}
+
+.game-area {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 2px;
+    flex-wrap: nowrap;
+    /* Force single line */
+    width: 100%;
+    max-width: 100%;
+    flex-grow: 1;
+    align-content: center;
+}
+
+/* Number and Operator Styling */
+.number-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.number-display {
+    font-size: 2.5rem;
+    font-weight: 800;
+    width: 50px;
+    text-align: center;
+}
+
+.paren-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid #ddd;
+    background: white;
+    font-size: 1.2rem;
+    color: #ddd;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.2s;
+}
+
+.paren-btn.active {
+    border-color: var(--secondary-color);
+    background-color: var(--secondary-color);
+    color: white;
+    font-weight: bold;
+}
+
+.operator-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    border: none;
+    background-color: #eee;
+    font-size: 1.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    color: var(--text-color);
+    transition: background 0.2s;
+}
+
+.paren-char {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #e71d36;
+    width: 12px;
+    /* Fixed width to prevent jumping? */
+    text-align: center;
+}
+
+.operator-btn:active {
+    background-color: #ddd;
+}
+
+/* Footer & Buttons */
+footer {
+    padding: 20px 0;
+    text-align: center;
+}
+
+.primary-btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.5rem;
+    border-radius: 50px;
+    font-family: var(--font-family);
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #d6820c;
+    transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.primary-btn:active {
+    transform: translateY(4px);
+    box-shadow: none;
+}
+
+.secondary-btn {
+    background-color: var(--secondary-color);
+    color: white;
+    border: none;
+    padding: 10px 30px;
+    font-size: 1.2rem;
+    border-radius: 50px;
+    font-family: var(--font-family);
+    cursor: pointer;
+}
+
+/* Feedback */
+.feedback-area {
+    height: 50px;
+    text-align: center;
+    color: var(--accent-color);
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+/* Overlays */
+.hidden {
+    display: none !important;
+}
+
+#dialog-overlay,
+#success-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.dialog,
+.success-content {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    width: 80%;
+    max-width: 400px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.dialog-buttons {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 20px;
+}
+
+/* Confetti Placeholder */
+.confetti-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+/* Responsive adjustments */
+@media (max-width: 400px) {
+    .number-display {
+        font-size: 2rem;
+        width: 40px;
+    }
+
+    .operator-btn {
+        width: 35px;
+        height: 35px;
+        font-size: 1.2rem;
+    }
+
+    .paren-btn {
+        width: 30px;
+        height: 30px;
+        font-size: 1rem;
+    }
+}
